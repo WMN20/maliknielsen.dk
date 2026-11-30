@@ -31,11 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const PROJECTS = [
     {
       image: "assets/Projects/MyTownTheEarlyDays.png",
-      title_en: "MyTown: THE EARLY DAYS",
-      title_dk: "MyTown: THE EARLY DAYS",
+      title_en: "MyTown: The Early Days",
+      title_dk: "MyTown: The Early Days",
       description_en: "Minecraft movie",
       description_dk: "Minecraft film",
-      url: "https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw",
+      url: "https://www.youtube.com/@SaturnWolfYt_",
       featured: true
     },
     {
