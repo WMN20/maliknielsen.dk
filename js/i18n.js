@@ -70,13 +70,32 @@ const translations = {
     "equip.daw.value": "Audacity / REAPER",
 
     "contact.title": "Contact me",
+
     "contact.subtitle":
       "If you want to book me, collaborate, or ask a question, feel free to reach out.",
 
-    "contact.emailLabel": "Email:",
+    "contact.direct": "Direct contact",
+
     "contact.emailValue": "contact@maliknielsen.dk",
     "contact.emailHref": "mailto:contact@maliknielsen.dk",
+
     "contact.socials": "Socials",
+
+    "contact.info.title": "Working with me",
+
+    "contact.info.location.label": "Based in",
+    "contact.info.location.value": "Denmark",
+
+    "contact.info.studio.label": "Studio",
+    "contact.info.studio.value": "Professional home studio",
+
+    "contact.info.remote.label": "Availability",
+    "contact.info.remote.value": "Remote worldwide",
+
+    "contact.info.languages.label": "Languages",
+    "contact.info.languages.value": "Danish · English",
+
+    "contact.info.timezone.label": "Time zone",
 
     "footer": "© 2026 Malik Nielsen"
   },
@@ -152,13 +171,32 @@ const translations = {
     "equip.daw.value": "Audacity / REAPER",
 
     "contact.title": "Kontakt mig",
+
     "contact.subtitle":
       "Hvis du vil booke mig, samarbejde eller bare spørge om noget, er du velkommen til at skrive.",
 
-    "contact.emailLabel": "E-mail:",
+    "contact.direct": "Direkte kontakt",
+
     "contact.emailValue": "kontakt@maliknielsen.dk",
     "contact.emailHref": "mailto:kontakt@maliknielsen.dk",
+
     "contact.socials": "Sociale medier",
+
+    "contact.info.title": "Samarbejde med mig",
+
+    "contact.info.location.label": "Baseret i",
+    "contact.info.location.value": "Danmark",
+
+    "contact.info.studio.label": "Studie",
+    "contact.info.studio.value": "Professionelt hjemmestudie",
+
+    "contact.info.remote.label": "Tilgængelighed",
+    "contact.info.remote.value": "Remote i hele verden",
+
+    "contact.info.languages.label": "Sprog",
+    "contact.info.languages.value": "Dansk · Engelsk",
+
+    "contact.info.timezone.label": "Tidszone",
 
     "footer": "© 2026 Malik Nielsen"
   }
