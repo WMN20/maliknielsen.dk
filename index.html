@@ -79,24 +79,28 @@
 
       <div class="header-right">
         <div class="lang-toggle" aria-label="Language selector">
-          <button
-            type="button"
-            class="lang-btn active"
-            data-lang="en"
-          >
-            EN
-          </button>
+  <button
+    type="button"
+    class="lang-btn active"
+    data-lang="en"
+    aria-label="Switch to English"
+    title="English"
+  >
+    <span class="lang-flag" aria-hidden="true">🇺🇸</span>
+  </button>
 
-          <span class="lang-sep">/</span>
+  <span class="lang-sep" aria-hidden="true">/</span>
 
-          <button
-            type="button"
-            class="lang-btn"
-            data-lang="dk"
-          >
-            DA
-          </button>
-        </div>
+  <button
+    type="button"
+    class="lang-btn"
+    data-lang="dk"
+    aria-label="Skift til dansk"
+    title="Dansk"
+  >
+    <span class="lang-flag" aria-hidden="true">🇩🇰</span>
+  </button>
+</div>
       </div>
     </div>
   </header>
