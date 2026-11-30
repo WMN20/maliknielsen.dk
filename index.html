@@ -1,22 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malik Nielsen – Voice Actor</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" href="assets/images/favicon-48x48.png" />
+  <title>Malik Nielsen | Voice Actor</title>
 
-  <!-- Fonts -->
+  <meta
+    name="description"
+    content="Danish and English voice actor for video games, animation, dubbing, narration and other creative projects."
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/images/favicon-48x48.png"
+  >
+
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
-  />
+  >
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-  <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Go to top">
@@ -27,80 +36,311 @@
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link active" href="#home" data-i18n="nav.home">Home</a>
-        <a class="nav-link" href="#about" data-i18n="nav.about">About me</a>
-        <a class="nav-link" href="#voice" data-i18n="nav.voice">My voice</a>
-        <a class="nav-link" href="#equipment" data-i18n="nav.equipment">Equipment</a>
+        <a
+          class="nav-link active"
+          href="#home"
+          data-i18n="nav.home"
+        >
+          Home
+        </a>
+
+        <a
+          class="nav-link"
+          href="#about"
+          data-i18n="nav.about"
+        >
+          About me
+        </a>
+
+        <a
+          class="nav-link"
+          href="#work"
+          data-i18n="nav.work"
+        >
+          Selected work
+        </a>
+
+        <a
+          class="nav-link"
+          href="#equipment"
+          data-i18n="nav.equipment"
+        >
+          Equipment
+        </a>
+
+        <a
+          class="nav-link"
+          href="#contact"
+          data-i18n="nav.contact"
+        >
+          Contact
+        </a>
       </nav>
 
       <div class="header-right">
         <div class="lang-toggle" aria-label="Language selector">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="en"
+          >
+            EN
+          </button>
+
           <span class="lang-sep">/</span>
-          <button type="button" class="lang-btn" data-lang="dk">DA</button>
+
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="dk"
+          >
+            DA
+          </button>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- HOME / HERO -->
+    <!-- HERO -->
     <section id="home" class="section hero">
       <div class="container hero-inner">
         <div class="hero-left">
-          <p class="hero-kicker" data-i18n="hero.kicker">Danish / English voice actor</p>
+          <p class="hero-kicker" data-i18n="hero.kicker">
+            Danish / English voice actor
+          </p>
 
           <h1 class="hero-title" data-i18n="hero.title">
             Voice acting for games, animation, and other creative projects.
           </h1>
 
-          <!-- DEMOS AT THE TOP -->
+          <!-- DEMOS -->
           <div class="demo-block">
-            <div class="demo-block-title" data-i18n="demos.title">Demos</div>
+            <div class="demo-block-title" data-i18n="demos.title">
+              Demos
+            </div>
 
-            <!-- One shared hidden player controlled by JS -->
-            <audio id="demoPlayer" preload="none"></audio>
+            <audio id="demoPlayer" preload="metadata"></audio>
 
-           <div class="demo-bars" role="list">
-  <button class="demo-bar" role="listitem" type="button"
-    data-audio="assets/audio/interactive_demo_en.mp3"
-    data-title-key="demos.Interactive_en"
-  >
-    <span class="demo-icon" aria-hidden="true">▶</span>
-    <span class="demo-text" data-i18n="demos.Interactive_en">Interactive – English Demo</span>
-  </button>
+            <div class="demo-list" role="list">
+              <article
+                class="demo-player"
+                role="listitem"
+                data-audio="assets/audio/interactive_demo_en.mp3"
+              >
+                <button
+                  class="demo-play-button"
+                  type="button"
+                  aria-label="Play Character and Interactive Demo"
+                >
+                  <span class="demo-play-icon" aria-hidden="true">▶</span>
+                </button>
 
-  <button class="demo-bar" role="listitem" type="button"
-    data-audio="assets/audio/commercial_demo_en.mp3"
-    data-title-key="demos.commercial_en"
-  >
-    <span class="demo-icon" aria-hidden="true">▶</span>
-    <span class="demo-text" data-i18n="demos.commercial_en">Commercial – English Demo</span>
-  </button>
+                <div class="demo-player-content">
+                  <div class="demo-player-top">
+                    <div>
+                      <div
+                        class="demo-player-title"
+                        data-i18n="demos.interactive.title"
+                      >
+                        Character / Interactive Demo
+                      </div>
 
-  <button class="demo-bar" role="listitem" type="button"
-    data-audio="assets/audio/narration_demo_en.mp3"
-    data-title-key="demos.narration_en"
-  >
-    <span class="demo-icon" aria-hidden="true">▶</span>
-    <span class="demo-text" data-i18n="demos.narration_en">Narration – English Demo</span>
-  </button>
+                      <div
+                        class="demo-player-meta"
+                        data-i18n="demos.interactive.meta"
+                      >
+                        English
+                      </div>
+                    </div>
 
-  <button class="demo-bar" role="listitem" type="button"
-    data-audio="assets/audio/characte_demo_da.mp3"
-    data-title-key="demos.character_da"
-  >
-    <span class="demo-icon" aria-hidden="true">▶</span>
-    <span class="demo-text" data-i18n="demos.character_da">Character – Danish Demo</span>
-  </button>
-</div>
-            
+                    <div class="demo-time" aria-live="off">
+                      <span class="demo-current-time">0:00</span>
+                      <span aria-hidden="true">/</span>
+                      <span class="demo-duration">0:00</span>
+                    </div>
+                  </div>
+
+                  <input
+                    class="demo-progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Character and Interactive Demo progress"
+                  >
+                </div>
+              </article>
+
+              <article
+                class="demo-player"
+                role="listitem"
+                data-audio="assets/audio/commercial_demo_en.mp3"
+              >
+                <button
+                  class="demo-play-button"
+                  type="button"
+                  aria-label="Play Commercial Demo"
+                >
+                  <span class="demo-play-icon" aria-hidden="true">▶</span>
+                </button>
+
+                <div class="demo-player-content">
+                  <div class="demo-player-top">
+                    <div>
+                      <div
+                        class="demo-player-title"
+                        data-i18n="demos.commercial.title"
+                      >
+                        Commercial Demo
+                      </div>
+
+                      <div
+                        class="demo-player-meta"
+                        data-i18n="demos.commercial.meta"
+                      >
+                        English
+                      </div>
+                    </div>
+
+                    <div class="demo-time" aria-live="off">
+                      <span class="demo-current-time">0:00</span>
+                      <span aria-hidden="true">/</span>
+                      <span class="demo-duration">0:00</span>
+                    </div>
+                  </div>
+
+                  <input
+                    class="demo-progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Commercial Demo progress"
+                  >
+                </div>
+              </article>
+
+              <article
+                class="demo-player"
+                role="listitem"
+                data-audio="assets/audio/narration_demo_en.mp3"
+              >
+                <button
+                  class="demo-play-button"
+                  type="button"
+                  aria-label="Play Narration Demo"
+                >
+                  <span class="demo-play-icon" aria-hidden="true">▶</span>
+                </button>
+
+                <div class="demo-player-content">
+                  <div class="demo-player-top">
+                    <div>
+                      <div
+                        class="demo-player-title"
+                        data-i18n="demos.narration.title"
+                      >
+                        Narration Demo
+                      </div>
+
+                      <div
+                        class="demo-player-meta"
+                        data-i18n="demos.narration.meta"
+                      >
+                        English
+                      </div>
+                    </div>
+
+                    <div class="demo-time" aria-live="off">
+                      <span class="demo-current-time">0:00</span>
+                      <span aria-hidden="true">/</span>
+                      <span class="demo-duration">0:00</span>
+                    </div>
+                  </div>
+
+                  <input
+                    class="demo-progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Narration Demo progress"
+                  >
+                </div>
+              </article>
+
+              <article
+                class="demo-player"
+                role="listitem"
+                data-audio="assets/audio/characte_demo_da.mp3"
+              >
+                <button
+                  class="demo-play-button"
+                  type="button"
+                  aria-label="Play Danish Character Demo"
+                >
+                  <span class="demo-play-icon" aria-hidden="true">▶</span>
+                </button>
+
+                <div class="demo-player-content">
+                  <div class="demo-player-top">
+                    <div>
+                      <div
+                        class="demo-player-title"
+                        data-i18n="demos.danish.title"
+                      >
+                        Danish Character Demo
+                      </div>
+
+                      <div
+                        class="demo-player-meta"
+                        data-i18n="demos.danish.meta"
+                      >
+                        Danish
+                      </div>
+                    </div>
+
+                    <div class="demo-time" aria-live="off">
+                      <span class="demo-current-time">0:00</span>
+                      <span aria-hidden="true">/</span>
+                      <span class="demo-duration">0:00</span>
+                    </div>
+                  </div>
+
+                  <input
+                    class="demo-progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Danish Character Demo progress"
+                  >
+                </div>
+              </article>
+            </div>
           </div>
 
-          <!-- Buttons under demos -->
           <div class="hero-cta hero-cta-under">
-            <a class="btn btn-primary" href="#contact" data-i18n="hero.cta">Get in touch</a>
-            <a class="btn btn-secondary" href="#voice" data-i18n="hero.cta2">Other projects</a>
+            <a
+              class="btn btn-primary"
+              href="#contact"
+              data-i18n="hero.cta"
+            >
+              Get in touch
+            </a>
+
+            <a
+              class="btn btn-secondary"
+              href="#work"
+              data-i18n="hero.cta2"
+            >
+              Selected work
+            </a>
           </div>
         </div>
 
@@ -109,7 +349,7 @@
             class="hero-image"
             src="assets/images/malik-hero.png"
             alt="Illustration of Malik Nielsen"
-          />
+          >
         </div>
       </div>
     </section>
@@ -118,7 +358,9 @@
     <section id="about" class="section">
       <div class="container two-col">
         <div>
-          <h2 class="section-title" data-i18n="about.title">About me</h2>
+          <h2 class="section-title" data-i18n="about.title">
+            About me
+          </h2>
 
           <p class="muted" data-i18n="about.p1">
             My name is Malik Nielsen, and I work as a voice actor in both English and Danish. I provide voices for a range of characters and other types of projects.
@@ -129,100 +371,142 @@
           </p>
 
           <p class="muted" data-i18n="about.p3">
-            I work with the types of projects listed on this site — including games, animation, dubbing, audiobooks, and commercials — and I’m also open to other kinds of work. When recording a role, I focus on following the director’s instructions and making sure the character fits the scene and project as intended.
+            I work with games, animation, dubbing, audiobooks, commercials, and other creative projects. When recording a role, I focus on following the director's instructions and making sure the character fits the scene and project as intended.
           </p>
 
           <p class="muted" data-i18n="about.p4">
-            If you’re looking for a voice for a project and want to work with someone who takes the job seriously, feel free to get in touch.
+            If you're looking for a voice for a project and want to work with someone who takes the job seriously, feel free to get in touch.
           </p>
         </div>
 
-        <div class="side-card">
-          <div class="side-card-label" data-i18n="about.cardTitle">Services Offered</div>
+        <aside class="side-card">
+          <div class="side-card-label" data-i18n="about.cardTitle">
+            Services offered
+          </div>
+
           <ul class="side-card-list">
             <li data-i18n="about.s1">Video games</li>
             <li data-i18n="about.s2">Animation</li>
             <li data-i18n="about.s3">Dubbing</li>
-            <li data-i18n="about.s4">Audiobook</li>
+            <li data-i18n="about.s4">Audiobooks</li>
             <li data-i18n="about.s5">Commercials</li>
           </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title" data-i18n="work.title">
+          Selected work
+        </h2>
+
+        <p class="muted section-sub" data-i18n="work.subtitle">
+          A selection of projects I've been part of, alongside some of my own work.
+        </p>
+
+        <div
+          id="projectCatalog"
+          class="project-catalog is-collapsed"
+        >
+          <div
+            id="projectGrid"
+            class="project-grid"
+            aria-live="polite"
+          ></div>
+
+          <div
+            id="projectFade"
+            class="project-fade"
+            aria-hidden="true"
+          ></div>
+
+          <button
+            id="projectToggle"
+            class="project-toggle"
+            type="button"
+            aria-expanded="false"
+          >
+            <span class="project-toggle-icon" aria-hidden="true">⌄</span>
+
+            <span
+              class="project-toggle-text"
+              data-i18n="work.toggle.more"
+            >
+              Show more
+            </span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- MY VOICE (CATALOG) -->
-   <section id="voice" class="section section-alt">
-  <div class="container">
-    <h2 class="section-title" data-i18n="more.title">My voice</h2>
-    <p class="muted section-sub" data-i18n="more.subtitle">
-      Here you’ll find some of my fandubs, Covers, and other projects.
-    </p>
-
-    <!-- Filters -->
-    <div class="voice-filters" role="tablist" aria-label="Voice catalog filters">
-      <button type="button" class="filter-btn active" data-filter="all" data-i18n="more.filter.all">All</button>
-      <button type="button" class="filter-btn" data-filter="fandub" data-i18n="more.filter.fandubs">Fandubs</button>
-      <button type="button" class="filter-btn" data-filter="cover" data-i18n="more.filter.covers">Covers</button>
-    </div>
-
-    <!-- Collapsible catalog wrapper -->
-    <div id="voiceCatalog" class="voice-catalog is-collapsed">
-      <div id="voiceGrid" class="voice-grid" aria-live="polite"></div>
-
-      <!-- Fade overlay + button (only visible when collapsed and there are >3 items) -->
-      <div id="voiceFade" class="voice-fade" aria-hidden="true"></div>
-
-      <button id="voiceToggle" class="voice-toggle" type="button" aria-expanded="false">
-        <span class="voice-toggle-icon" aria-hidden="true">⌄</span>
-        <span class="voice-toggle-text" data-i18n="more.toggle.more">Show more</span>
-      </button>
-    </div>
-  </div>
-</section>
-
-
-        <!-- JS renders cards here -->
-        <div id="voiceGrid" class="voice-grid" aria-live="polite"></div>
-
-      
-      </div>
-    </section>
-
-    <!-- EQUIPMENT (WITH IMAGES) -->
+    <!-- EQUIPMENT -->
     <section id="equipment" class="section">
       <div class="container">
-        <h2 class="section-title" data-i18n="equip.title">Equipment</h2>
+        <h2 class="section-title" data-i18n="equip.title">
+          Equipment
+        </h2>
+
         <p class="muted section-sub" data-i18n="equip.subtitle">
+          I use a reliable home studio setup for clean, consistent recordings.
         </p>
 
         <div class="grid-3">
           <article class="equip-card">
             <div class="equip-img">
-              <img src="assets/images/equip-mic.png" alt="Microphone image" />
+              <img
+                src="assets/images/equip-mic.png"
+                alt="Studio microphone"
+              >
             </div>
+
             <div class="equip-meta">
-              <div class="equip-label" data-i18n="equip.mic.label">Microphone</div>
-              <div class="equip-value" data-i18n="equip.mic.value">Shure SM7dB / Neumann TLM 103</div>
+              <div class="equip-label" data-i18n="equip.mic.label">
+                Microphone
+              </div>
+
+              <div class="equip-value" data-i18n="equip.mic.value">
+                Shure SM7dB / Neumann TLM 103
+              </div>
             </div>
           </article>
 
           <article class="equip-card">
             <div class="equip-img">
-              <img src="assets/images/equip-interface.png" alt="Audio interface image" />
+              <img
+                src="assets/images/equip-interface.png"
+                alt="Audio interface"
+              >
             </div>
+
             <div class="equip-meta">
-              <div class="equip-label" data-i18n="equip.iface.label">Interface</div>
-              <div class="equip-value" data-i18n="equip.iface.value">Apollo Twin X</div>
+              <div class="equip-label" data-i18n="equip.iface.label">
+                Interface
+              </div>
+
+              <div class="equip-value" data-i18n="equip.iface.value">
+                Apollo Twin X
+              </div>
             </div>
           </article>
 
           <article class="equip-card">
             <div class="equip-img">
-              <img src="assets/images/equip-daw.png" alt="DAW image" />
+              <img
+                src="assets/images/equip-daw.png"
+                alt="Digital audio workstation"
+              >
             </div>
+
             <div class="equip-meta">
-              <div class="equip-label" data-i18n="equip.daw.label">Digital Audio Workspace</div>
-              <div class="equip-value" data-i18n="equip.daw.value">Audacity / REAPER</div>
+              <div class="equip-label" data-i18n="equip.daw.label">
+                Digital Audio Workstation
+              </div>
+
+              <div class="equip-value" data-i18n="equip.daw.value">
+                Audacity / REAPER
+              </div>
             </div>
           </article>
         </div>
@@ -231,50 +515,81 @@
 
     <!-- CONTACT -->
     <section id="contact" class="section section-alt">
-      <div class="container two-col">
+      <div class="container contact-layout">
         <div>
-          <h2 class="section-title" data-i18n="contact.title">Contact me</h2>
+          <h2 class="section-title" data-i18n="contact.title">
+            Contact me
+          </h2>
+
           <p class="muted" data-i18n="contact.subtitle">
-            If you want to book me, collaborate, or just ask a question — feel free to reach out.
+            If you want to book me, collaborate, or ask a question, feel free to reach out.
           </p>
 
           <p class="contact-line">
             <strong data-i18n="contact.emailLabel">Email:</strong>
+
             <a
               id="contactEmailLink"
               class="contact-email"
               href="mailto:contact@maliknielsen.dk"
               data-i18n="contact.emailValue"
               data-i18n-href="contact.emailHref"
-            >contact@maliknielsen.dk</a>
+            >
+              contact@maliknielsen.dk
+            </a>
           </p>
 
           <div class="socials">
-            <div class="socials-label" data-i18n="contact.socials">Socials</div>
+            <div class="socials-label" data-i18n="contact.socials">
+              Socials
+            </div>
 
             <div class="social-links">
-              <a href="https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
-              <a href="https://instagram.com/maliknielsendk" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-              <a href="https://on.soundcloud.com/3ov0kjQkx9ZzH3qVzW" target="_blank" rel="noopener" aria-label="SoundCloud">SoundCloud</a>
-              <a href="https://www.twitch.tv/Malik_nielsen" target="_blank" rel="noopener" aria-label="SoundCloud">Twitch</a>
+              <a
+                href="https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube
+              </a>
 
+              <a
+                href="https://instagram.com/maliknielsendk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+
+              <a
+                href="https://on.soundcloud.com/3ov0kjQkx9ZzH3qVzW"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SoundCloud
+              </a>
+
+              <a
+                href="https://www.twitch.tv/Malik_nielsen"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Twitch
+              </a>
             </div>
           </div>
         </div>
-
-        <!-- Right column intentionally empty (form removed) -->
-        <div></div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer">© 2026 Malik Nielsen</span>
+    </div>
+  </footer>
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
-
-
-
-
-
-
