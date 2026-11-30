@@ -743,7 +743,7 @@ a {
 }
 
 /* ============================================================
-   SELECTED WORK
+   MY VOICE
    ============================================================ */
 
 .project-catalog {
@@ -1061,13 +1061,14 @@ a {
 }
 
 .equip-img {
+  overflow: hidden;
   height: 250px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 16px;
+  padding: 6px;
 
   background: rgba(0, 0, 0, 0.35);
 }
@@ -1077,6 +1078,7 @@ a {
   height: 100%;
 
   object-fit: contain;
+  transform: scale(1.06);
 }
 
 .equip-meta {
@@ -1149,6 +1151,8 @@ a {
   font-size: clamp(1.05rem, 2.3vw, 1.45rem);
 
   text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 
   transition:
     color 0.18s ease,
