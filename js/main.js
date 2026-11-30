@@ -30,12 +30,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const PROJECTS = [
     {
-      image: "assets/projects/hercules-fandub.jpg",
-      title_en: "Hercules – Full Movie Fandub",
-      title_dk: "Hercules – fuld film-fandub",
-      description_en: "Singing voice of Hercules",
-      description_dk: "Hercules' sangstemme",
+      image: "assets/projects/MyTownTheEarlyDays.png",
+      title_en: "MyTown: THE EARLY DAYS",
+      title_dk: "MyTown: THE EARLY DAYS",
+      description_en: "Minecraft movie",
+      description_dk: "Minecraft film",
       url: "https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw",
+      featured: true
+    },
+    {
+      image: "assets/projects/VoicesOfWynn.png",
+      title_en: "Voices of Wynn (Wynncraft)",
+      title_dk: "Voices of Wynn (Wynncraft)",
+      description_en: "Video game",
+      description_dk: "Videospil",
+      url: "https://app.voicesofwynn.com/",
       featured: true
     },
     {
@@ -55,24 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
       description_dk: "Eget fandubprojekt",
       url: "https://www.youtube.com/watch?v=FFZSa03TBag",
       featured: true
-    },
-    {
-      image: "assets/projects/batman-scarecrow.jpg",
-      title_en: "Scarecrow Fandub – Batman: Arkham Knight",
-      title_dk: "Scarecrow-fandub – Batman: Arkham Knight",
-      description_en: "Personal fandub project",
-      description_dk: "Eget fandubprojekt",
-      url: "https://www.youtube.com/watch?v=4qcWle20Aw8",
-      featured: true
-    },
-    {
-      image: "assets/projects/dark-of-the-night.jpg",
-      title_en: "In the Dark of the Night – Anastasia",
-      title_dk: "In the Dark of the Night – Anastasia",
-      description_en: "Vocal cover",
-      description_dk: "Sangcover",
-      url: "https://www.youtube.com/watch?v=_gv5U__9JGU",
-      featured: false
     },
     {
       image: "assets/projects/mulan-cover.jpg",
