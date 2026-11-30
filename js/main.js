@@ -1,369 +1,715 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const VOICE_CATALOG = [
-    // FANDUBS
-    {
-      type: "fandub",
-      title_en: "Omega Flowey Boss Fight - Undertale",
-      title_dk: "Omega Flowey Boss Fight - Undertale",
-      url: "https://www.youtube.com/watch?v=GRsfJYKtVrs"
-    },
-    {
-      type: "fandub",
-      title_en: "GlaDOS Awakens scene - Portal 2",
-      title_dk: "GlaDOS Awakens scene - Portal 2",
-      url: "https://www.youtube.com/watch?v=FFZSa03TBag"
-    },
-    {
-      type: "fandub",
-      title_en: "Scarecrow Fandub - Batman: Arkham Knight",
-      title_dk: "Scarecrow Fandub - Batman: Arkham Knight",
-      url: "https://www.youtube.com/watch?v=4qcWle20Aw8"
-    },
+  /*
+    ============================================================
+    PROJECTS
+    ============================================================
 
-    // COVERS
+    Add a new project by copying one object and changing:
+
+    image:
+      The path to the image inside assets/projects/
+
+    title_en:
+      English project title
+
+    title_dk:
+      Danish project title
+
+    description_en:
+      Optional English description or role
+
+    description_dk:
+      Optional Danish description or role
+
+    url:
+      Steam, YouTube, itch.io, website, trailer, etc.
+
+    featured:
+      true means the project is shown before projects marked false
+  */
+
+  const PROJECTS = [
     {
-      type: "cover",
-      title_en: "“In The Dark Of The Night” (Cover) – Anastasia",
-      title_dk: "“In The Dark Of The Night” (Cover) – Anastasia",
-      url: "https://www.youtube.com/watch?v=_gv5U__9JGU"
+      image: "assets/projects/hercules-fandub.jpg",
+      title_en: "Hercules – Full Movie Fandub",
+      title_dk: "Hercules – fuld film-fandub",
+      description_en: "Singing voice of Hercules",
+      description_dk: "Hercules' sangstemme",
+      url: "https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw",
+      featured: true
     },
     {
-      type: "cover",
-      title_en: "“I'll make a man out of you” (Cover) – Mulan",
-      title_dk: "“I'll make a man out of you” (Cover) – Mulan",
-      url: "https://www.youtube.com/watch?v=tGROBreQfA0"
+      image: "assets/projects/undertale-flowey.jpg",
+      title_en: "Omega Flowey Boss Fight – Undertale",
+      title_dk: "Omega Flowey Boss Fight – Undertale",
+      description_en: "Personal fandub project",
+      description_dk: "Eget fandubprojekt",
+      url: "https://www.youtube.com/watch?v=GRsfJYKtVrs",
+      featured: true
     },
-     {
-      type: "cover",
-      title_en: "“Friend like me” (Cover) – Aladdin",
-      title_dk: "“Friend like me” (Cover) – Aladdin",
-      url: "https://www.youtube.com/watch?v=5Vk3CVfA2Ic"
+    {
+      image: "assets/projects/portal-2.jpg",
+      title_en: "GLaDOS Awakens – Portal 2",
+      title_dk: "GLaDOS Awakens – Portal 2",
+      description_en: "Personal fandub project",
+      description_dk: "Eget fandubprojekt",
+      url: "https://www.youtube.com/watch?v=FFZSa03TBag",
+      featured: true
     },
+    {
+      image: "assets/projects/batman-scarecrow.jpg",
+      title_en: "Scarecrow Fandub – Batman: Arkham Knight",
+      title_dk: "Scarecrow-fandub – Batman: Arkham Knight",
+      description_en: "Personal fandub project",
+      description_dk: "Eget fandubprojekt",
+      url: "https://www.youtube.com/watch?v=4qcWle20Aw8",
+      featured: true
+    },
+    {
+      image: "assets/projects/dark-of-the-night.jpg",
+      title_en: "In the Dark of the Night – Anastasia",
+      title_dk: "In the Dark of the Night – Anastasia",
+      description_en: "Vocal cover",
+      description_dk: "Sangcover",
+      url: "https://www.youtube.com/watch?v=_gv5U__9JGU",
+      featured: false
+    },
+    {
+      image: "assets/projects/mulan-cover.jpg",
+      title_en: "I'll Make a Man Out of You – Mulan",
+      title_dk: "I'll Make a Man Out of You – Mulan",
+      description_en: "Vocal cover",
+      description_dk: "Sangcover",
+      url: "https://www.youtube.com/watch?v=tGROBreQfA0",
+      featured: false
+    },
+    {
+      image: "assets/projects/friend-like-me.jpg",
+      title_en: "Friend Like Me – Aladdin",
+      title_dk: "Friend Like Me – Aladdin",
+      description_en: "Vocal cover",
+      description_dk: "Sangcover",
+      url: "https://www.youtube.com/watch?v=5Vk3CVfA2Ic",
+      featured: false
+    }
   ];
 
-  
-  // ------------------------
-  // Helpers
-  // ------------------------
-  function getCurrentLang() {
+  const PROJECT_COLLAPSE_LIMIT = 6;
+
+  let currentLanguage = getStoredLanguage();
+  let projectsExpanded = false;
+
+  /*
+    ============================================================
+    HELPERS
+    ============================================================
+  */
+
+  function getStoredLanguage() {
     try {
-      const stored = localStorage.getItem("mn_lang");
-      if (stored === "dk" || stored === "en") return stored;
-    } catch (_) {}
+      const storedLanguage = localStorage.getItem("mn_lang");
+
+      if (storedLanguage === "en" || storedLanguage === "dk") {
+        return storedLanguage;
+      }
+    } catch (error) {
+      console.warn("Language preference could not be read.", error);
+    }
+
     return "en";
   }
 
-  function extractYouTubeId(url) {
+  function storeLanguage(lang) {
     try {
-      const u = new URL(url);
-      if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "").trim();
-      if (u.pathname.includes("/shorts/")) return u.pathname.split("/shorts/")[1]?.split(/[?&/]/)[0];
-      return u.searchParams.get("v");
-    } catch (_) {
-      return null;
+      localStorage.setItem("mn_lang", lang);
+    } catch (error) {
+      console.warn("Language preference could not be saved.", error);
     }
   }
 
-  function getYouTubeThumb(videoId) {
-    return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-  }
-
-  // ------------------------
-  // "My Voice" Collapsible state
-  // ------------------------
-  const voiceCatalogEl = document.getElementById("voiceCatalog");
-  const voiceGrid = document.getElementById("voiceGrid");
-  const voiceFade = document.getElementById("voiceFade");
-  const voiceToggle = document.getElementById("voiceToggle");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-
-  let currentFilter = "all";
-  let isExpanded = false;
-
-  function setCatalogState(expanded) {
-    if (!voiceCatalogEl) return;
-    isExpanded = expanded;
-
-    voiceCatalogEl.classList.toggle("is-expanded", expanded);
-    voiceCatalogEl.classList.toggle("is-collapsed", !expanded);
-
-    if (voiceToggle) voiceToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-
-    // Update button text by triggering i18n again (if available), otherwise fallback:
-    const lang = getCurrentLang();
-    const toggleText = voiceToggle?.querySelector(".voice-toggle-text");
-    if (toggleText) {
-      // If i18n is loaded, it will override this text anyway.
-      toggleText.textContent = expanded
-        ? (lang === "dk" ? "Vis mindre" : "Show less")
-        : (lang === "dk" ? "Vis mere" : "Show more");
+  function formatTime(seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0) {
+      return "0:00";
     }
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${remainingSeconds
+      .toString()
+      .padStart(2, "0")}`;
   }
 
-  function updateToggleVisibility(visible) {
-    if (!voiceToggle) return;
-    if (!voiceFade) return;
-
-    if (visible) {
-      voiceToggle.hidden = false;
-      voiceFade.style.display = "";
-    } else {
-      voiceToggle.hidden = true;
-      voiceFade.style.display = "none";
-    }
+  function safeText(value) {
+    return String(value ?? "");
   }
 
-  // ------------------------
-  // Render "My Voice" catalog
-  // ------------------------
-  function renderCatalog(filter) {
-    if (!voiceGrid) return;
+  /*
+    ============================================================
+    LANGUAGE TOGGLE
+    ============================================================
+  */
 
-    const lang = getCurrentLang();
-    const items = (VOICE_CATALOG || []).filter((item) => {
-      if (!filter || filter === "all") return true;
-      return item.type === filter;
-    });
+  const languageButtons = document.querySelectorAll(".lang-btn");
 
-    voiceGrid.innerHTML = "";
-
-    items.forEach((item) => {
-      const id = extractYouTubeId(item.url);
-      const title =
-        lang === "dk"
-          ? (item.title_dk || item.title_en || "")
-          : (item.title_en || item.title_dk || "");
-
-      const typeLabel =
-        item.type === "cover"
-          ? (lang === "dk" ? "Cover" : "Cover")
-          : (lang === "dk" ? "Fandub" : "Fandub");
-
-      const card = document.createElement("article");
-      card.className = "voice-card";
-
-      if (!id) {
-        card.innerHTML = `
-          <div class="voice-card-body">
-            <div class="voice-type">${typeLabel}</div>
-            <h3 class="voice-title">${title}</h3>
-            <a class="voice-link" href="${item.url}" target="_blank" rel="noopener">
-              ${lang === "dk" ? "Åbn link" : "Open link"}
-            </a>
-          </div>
-        `;
-        voiceGrid.appendChild(card);
-        return;
-      }
-
-      const thumb = getYouTubeThumb(id);
-
-      card.innerHTML = `
-        <a class="voice-thumb" href="${item.url}" target="_blank" rel="noopener" aria-label="${title}">
-          <img src="${thumb}" alt="${title}" loading="lazy" />
-          <span class="voice-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="voice-card-body">
-          <div class="voice-type">${typeLabel}</div>
-          <h3 class="voice-title">${title}</h3>
-          <a class="voice-link" href="${item.url}" target="_blank" rel="noopener">
-            ${lang === "dk" ? "Se på YouTube" : "Watch on YouTube"}
-          </a>
-        </div>
-      `;
-
-      voiceGrid.appendChild(card);
-    });
-
-    // Show toggle only if there are more than 3 items
-    const shouldHaveToggle = items.length > 3;
-
-    updateToggleVisibility(shouldHaveToggle);
-
-    // If there are <= 3 items, force expanded (no need to cut/fade)
-    if (!shouldHaveToggle) {
-      setCatalogState(true);
+  function setLanguage(lang) {
+    if (!translations[lang]) {
       return;
     }
 
-    // Otherwise keep collapsed by default when filter changes
-    setCatalogState(false);
-  }
-
-  function setFilter(filter) {
-    currentFilter = filter;
-
-    filterButtons.forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
-    });
-
-    renderCatalog(filter);
-  }
-
-  if (filterButtons.length) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => setFilter(btn.getAttribute("data-filter")));
-    });
-  }
-
-  if (voiceToggle) {
-    voiceToggle.addEventListener("click", () => {
-      setCatalogState(!isExpanded);
-
-      // Also update i18n label if you add it (recommended)
-      const toggleText = voiceToggle.querySelector(".voice-toggle-text");
-      if (toggleText) {
-        const lang = getCurrentLang();
-        toggleText.textContent = isExpanded
-          ? (lang === "dk" ? "Vis mindre" : "Show less")
-          : (lang === "dk" ? "Vis mere" : "Show more");
-      }
-    });
-  }
-
-  // ------------------------
-  // Smooth scroll for nav
-  // ------------------------
-  const navLinks = document.querySelectorAll(".nav-link");
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const href = link.getAttribute("href");
-      if (href && href.startsWith("#")) {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
-
-  // Active nav on scroll
-  const sections = document.querySelectorAll("section[id]");
-  const header = document.querySelector(".site-header");
-
-  function updateActiveNav() {
-    const scrollY = window.scrollY;
-    const headerHeight = header ? header.offsetHeight : 0;
-
-    let currentId = "home";
-    sections.forEach((section) => {
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      if (scrollY >= top - headerHeight - 60) currentId = section.id;
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
-    });
-  }
-
-  window.addEventListener("scroll", updateActiveNav);
-  updateActiveNav();
-
-  // ------------------------
-  // Language toggle
-  // ------------------------
-  const langButtons = document.querySelectorAll(".lang-btn");
-
-  function setLanguage(lang) {
-    try { localStorage.setItem("mn_lang", lang); } catch (_) {}
+    currentLanguage = lang;
+    storeLanguage(lang);
     applyTranslations(lang);
 
-    langButtons.forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    languageButtons.forEach((button) => {
+      button.classList.toggle(
+        "active",
+        button.getAttribute("data-lang") === lang
+      );
     });
 
-    // Re-render catalog to switch titles
-    renderCatalog(currentFilter);
-
-    // Update toggle label (because language changed)
-    if (voiceToggle) {
-      const toggleText = voiceToggle.querySelector(".voice-toggle-text");
-      if (toggleText) {
-        toggleText.textContent = isExpanded
-          ? (lang === "dk" ? "Vis mindre" : "Show less")
-          : (lang === "dk" ? "Vis mere" : "Show more");
-      }
-    }
+    renderProjects();
+    updateProjectToggleText();
   }
 
-  langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedLanguage = button.getAttribute("data-lang");
+      setLanguage(selectedLanguage);
+    });
   });
 
-  let initialLang = "en";
-  try {
-    const stored = localStorage.getItem("mn_lang");
-    if (stored && translations[stored]) initialLang = stored;
-  } catch (_) {}
+  /*
+    ============================================================
+    SMOOTH SCROLL AND ACTIVE NAVIGATION
+    ============================================================
+  */
 
-  setLanguage(initialLang);
+  const navigationLinks = document.querySelectorAll(".nav-link");
+  const pageSections = document.querySelectorAll("section[id]");
+  const siteHeader = document.querySelector(".site-header");
 
-  // Initial render of catalog
-  setFilter("all");
+  navigationLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetSelector = link.getAttribute("href");
 
-  // ------------------------
-  // Demo bars audio player
-  // ------------------------
-  const player = document.getElementById("demoPlayer");
-  const bars = document.querySelectorAll(".demo-bar");
-  let currentBar = null;
+      if (!targetSelector || !targetSelector.startsWith("#")) {
+        return;
+      }
 
-  function setBarState(bar, isPlaying) {
-    const icon = bar.querySelector(".demo-icon");
-    bar.classList.toggle("is-playing", isPlaying);
-    if (icon) icon.textContent = isPlaying ? "❚❚" : "▶";
-  }
+      const target = document.querySelector(targetSelector);
 
-  function stopCurrent() {
-    if (player) {
-      player.pause();
-      player.currentTime = 0;
-    }
-    if (currentBar) setBarState(currentBar, false);
-    currentBar = null;
-  }
+      if (!target) {
+        return;
+      }
 
-  if (player && bars.length) {
-    player.addEventListener("ended", () => {
-      if (currentBar) setBarState(currentBar, false);
-      currentBar = null;
-    });
-
-    bars.forEach((bar) => {
-      bar.addEventListener("click", async () => {
-        const src = bar.getAttribute("data-audio");
-        if (!src) return;
-
-        // Toggle play/pause if same bar
-if (currentBar === bar) {
-  if (!player.paused) {
-    player.pause();
-    player.currentTime = 0;
-    setBarState(bar, false);
-  } else {
-    player.currentTime = 0;
-    try {
-      await player.play();
-      setBarState(bar, true);
-    } catch (_) {
-      setBarState(bar, false);
-    }
-  }
-  return;
-}
-
-        // Play new demo
-        stopCurrent();
-        currentBar = bar;
-        player.src = src;
-
-        try {
-          await player.play();
-          setBarState(bar, true);
-        } catch (_) {
-          setBarState(bar, false);
-          currentBar = null;
-        }
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
       });
     });
+  });
+
+  function updateActiveNavigation() {
+    const scrollPosition = window.scrollY;
+    const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+
+    let currentSectionId = "home";
+
+    pageSections.forEach((section) => {
+      const sectionTop =
+        section.getBoundingClientRect().top + window.scrollY;
+
+      if (scrollPosition >= sectionTop - headerHeight - 80) {
+        currentSectionId = section.id;
+      }
+    });
+
+    navigationLinks.forEach((link) => {
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === `#${currentSectionId}`
+      );
+    });
   }
+
+  window.addEventListener("scroll", updateActiveNavigation, {
+    passive: true
+  });
+
+  /*
+    ============================================================
+    DEMO AUDIO PLAYER
+    ============================================================
+  */
+
+  const audioPlayer = document.getElementById("demoPlayer");
+  const demoPlayers = document.querySelectorAll(".demo-player");
+
+  let activeDemo = null;
+
+  function updateDemoProgressStyle(demo, progressValue) {
+    const progressInput = demo.querySelector(".demo-progress");
+
+    if (!progressInput) {
+      return;
+    }
+
+    const clampedValue = Math.min(
+      100,
+      Math.max(0, Number(progressValue) || 0)
+    );
+
+    progressInput.style.setProperty(
+      "--progress",
+      `${clampedValue}%`
+    );
+  }
+
+  function setDemoPlayingState(demo, isPlaying) {
+    if (!demo) {
+      return;
+    }
+
+    const icon = demo.querySelector(".demo-play-icon");
+    const button = demo.querySelector(".demo-play-button");
+    const title =
+      demo.querySelector(".demo-player-title")?.textContent ||
+      "demo";
+
+    demo.classList.toggle("is-playing", isPlaying);
+
+    if (icon) {
+      icon.textContent = isPlaying ? "❚❚" : "▶";
+    }
+
+    if (button) {
+      button.setAttribute(
+        "aria-label",
+        isPlaying
+          ? `Pause ${title}`
+          : `Play ${title}`
+      );
+    }
+  }
+
+  function resetDemoDisplay(demo) {
+    if (!demo) {
+      return;
+    }
+
+    const currentTimeElement =
+      demo.querySelector(".demo-current-time");
+
+    const progressInput =
+      demo.querySelector(".demo-progress");
+
+    if (currentTimeElement) {
+      currentTimeElement.textContent = "0:00";
+    }
+
+    if (progressInput) {
+      progressInput.value = "0";
+    }
+
+    updateDemoProgressStyle(demo, 0);
+    setDemoPlayingState(demo, false);
+  }
+
+  function loadDemo(demo) {
+    if (!audioPlayer || !demo) {
+      return;
+    }
+
+    const audioSource = demo.getAttribute("data-audio");
+
+    if (!audioSource) {
+      return;
+    }
+
+    if (activeDemo && activeDemo !== demo) {
+      resetDemoDisplay(activeDemo);
+    }
+
+    activeDemo = demo;
+    audioPlayer.src = audioSource;
+    audioPlayer.load();
+  }
+
+  async function toggleDemo(demo) {
+    if (!audioPlayer || !demo) {
+      return;
+    }
+
+    if (activeDemo !== demo) {
+      loadDemo(demo);
+
+      try {
+        await audioPlayer.play();
+        setDemoPlayingState(demo, true);
+      } catch (error) {
+        setDemoPlayingState(demo, false);
+        console.warn("The demo could not be played.", error);
+      }
+
+      return;
+    }
+
+    if (audioPlayer.paused) {
+      try {
+        await audioPlayer.play();
+        setDemoPlayingState(demo, true);
+      } catch (error) {
+        setDemoPlayingState(demo, false);
+        console.warn("The demo could not be played.", error);
+      }
+    } else {
+      audioPlayer.pause();
+      setDemoPlayingState(demo, false);
+    }
+  }
+
+  if (audioPlayer && demoPlayers.length > 0) {
+    demoPlayers.forEach((demo) => {
+      const playButton =
+        demo.querySelector(".demo-play-button");
+
+      const progressInput =
+        demo.querySelector(".demo-progress");
+
+      const audioSource = demo.getAttribute("data-audio");
+
+      if (audioSource) {
+        const metadataAudio = new Audio();
+        metadataAudio.preload = "metadata";
+        metadataAudio.src = audioSource;
+
+        metadataAudio.addEventListener("loadedmetadata", () => {
+          const durationElement =
+            demo.querySelector(".demo-duration");
+
+          if (durationElement) {
+            durationElement.textContent =
+              formatTime(metadataAudio.duration);
+          }
+        });
+      }
+
+      if (playButton) {
+        playButton.addEventListener("click", () => {
+          toggleDemo(demo);
+        });
+      }
+
+      if (progressInput) {
+        progressInput.addEventListener("input", () => {
+          const progressValue =
+            Number(progressInput.value);
+
+          updateDemoProgressStyle(demo, progressValue);
+
+          if (
+            activeDemo === demo &&
+            Number.isFinite(audioPlayer.duration) &&
+            audioPlayer.duration > 0
+          ) {
+            audioPlayer.currentTime =
+              (progressValue / 100) *
+              audioPlayer.duration;
+          }
+        });
+      }
+
+      updateDemoProgressStyle(demo, 0);
+    });
+
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      if (!activeDemo) {
+        return;
+      }
+
+      const durationElement =
+        activeDemo.querySelector(".demo-duration");
+
+      if (durationElement) {
+        durationElement.textContent =
+          formatTime(audioPlayer.duration);
+      }
+    });
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      if (!activeDemo) {
+        return;
+      }
+
+      const currentTimeElement =
+        activeDemo.querySelector(".demo-current-time");
+
+      const durationElement =
+        activeDemo.querySelector(".demo-duration");
+
+      const progressInput =
+        activeDemo.querySelector(".demo-progress");
+
+      if (currentTimeElement) {
+        currentTimeElement.textContent =
+          formatTime(audioPlayer.currentTime);
+      }
+
+      if (
+        durationElement &&
+        Number.isFinite(audioPlayer.duration)
+      ) {
+        durationElement.textContent =
+          formatTime(audioPlayer.duration);
+      }
+
+      if (
+        progressInput &&
+        Number.isFinite(audioPlayer.duration) &&
+        audioPlayer.duration > 0
+      ) {
+        const progress =
+          (audioPlayer.currentTime /
+            audioPlayer.duration) *
+          100;
+
+        progressInput.value = String(progress);
+        updateDemoProgressStyle(activeDemo, progress);
+      }
+    });
+
+    audioPlayer.addEventListener("play", () => {
+      if (activeDemo) {
+        setDemoPlayingState(activeDemo, true);
+      }
+    });
+
+    audioPlayer.addEventListener("pause", () => {
+      if (activeDemo) {
+        setDemoPlayingState(activeDemo, false);
+      }
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      if (!activeDemo) {
+        return;
+      }
+
+      resetDemoDisplay(activeDemo);
+      audioPlayer.currentTime = 0;
+    });
+
+    audioPlayer.addEventListener("error", () => {
+      if (activeDemo) {
+        setDemoPlayingState(activeDemo, false);
+      }
+
+      console.warn(
+        "An audio file could not be loaded. Check the path in data-audio."
+      );
+    });
+  }
+
+  /*
+    ============================================================
+    SELECTED WORK
+    ============================================================
+  */
+
+  const projectCatalog =
+    document.getElementById("projectCatalog");
+
+  const projectGrid =
+    document.getElementById("projectGrid");
+
+  const projectFade =
+    document.getElementById("projectFade");
+
+  const projectToggle =
+    document.getElementById("projectToggle");
+
+  function updateProjectToggleText() {
+    if (!projectToggle) {
+      return;
+    }
+
+    const textElement =
+      projectToggle.querySelector(".project-toggle-text");
+
+    if (!textElement) {
+      return;
+    }
+
+    const dictionary = translations[currentLanguage];
+
+    textElement.textContent = projectsExpanded
+      ? dictionary["work.toggle.less"]
+      : dictionary["work.toggle.more"];
+  }
+
+  function setProjectCatalogState(expanded) {
+    projectsExpanded = expanded;
+
+    if (!projectCatalog) {
+      return;
+    }
+
+    projectCatalog.classList.toggle(
+      "is-expanded",
+      expanded
+    );
+
+    projectCatalog.classList.toggle(
+      "is-collapsed",
+      !expanded
+    );
+
+    if (projectToggle) {
+      projectToggle.setAttribute(
+        "aria-expanded",
+        expanded ? "true" : "false"
+      );
+    }
+
+    updateProjectToggleText();
+  }
+
+  function updateProjectToggleVisibility() {
+    const toggleIsNeeded =
+      PROJECTS.length > PROJECT_COLLAPSE_LIMIT;
+
+    if (projectToggle) {
+      projectToggle.hidden = !toggleIsNeeded;
+    }
+
+    if (projectFade) {
+      projectFade.hidden = !toggleIsNeeded;
+    }
+
+    if (!toggleIsNeeded) {
+      setProjectCatalogState(true);
+    }
+  }
+
+  function createProjectCard(project) {
+    const languageIsDanish =
+      currentLanguage === "dk";
+
+    const title = languageIsDanish
+      ? project.title_dk || project.title_en
+      : project.title_en || project.title_dk;
+
+    const description = languageIsDanish
+      ? project.description_dk || project.description_en
+      : project.description_en || project.description_dk;
+
+    const viewText =
+      translations[currentLanguage]["work.view"];
+
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const link = document.createElement("a");
+    link.className = "project-link";
+    link.href = project.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute(
+      "aria-label",
+      `${viewText}: ${safeText(title)}`
+    );
+
+    const imageWrapper = document.createElement("div");
+    imageWrapper.className = "project-image";
+
+    const image = document.createElement("img");
+    image.src = project.image;
+    image.alt = safeText(title);
+    image.loading = "lazy";
+
+    image.addEventListener("error", () => {
+      imageWrapper.classList.add("image-missing");
+      image.remove();
+    });
+
+    const overlay = document.createElement("div");
+    overlay.className = "project-overlay";
+
+    const overlayText = document.createElement("span");
+    overlayText.className = "project-overlay-text";
+    overlayText.textContent = `${viewText} ↗`;
+
+    overlay.appendChild(overlayText);
+    imageWrapper.appendChild(image);
+    imageWrapper.appendChild(overlay);
+
+    const body = document.createElement("div");
+    body.className = "project-body";
+
+    const heading = document.createElement("h3");
+    heading.className = "project-title";
+    heading.textContent = safeText(title);
+
+    body.appendChild(heading);
+
+    if (description) {
+      const descriptionElement =
+        document.createElement("p");
+
+      descriptionElement.className =
+        "project-description";
+
+      descriptionElement.textContent =
+        safeText(description);
+
+      body.appendChild(descriptionElement);
+    }
+
+    link.appendChild(imageWrapper);
+    link.appendChild(body);
+    card.appendChild(link);
+
+    return card;
+  }
+
+  function renderProjects() {
+    if (!projectGrid) {
+      return;
+    }
+
+    projectGrid.innerHTML = "";
+
+    const sortedProjects = [...PROJECTS].sort(
+      (projectA, projectB) =>
+        Number(Boolean(projectB.featured)) -
+        Number(Boolean(projectA.featured))
+    );
+
+    sortedProjects.forEach((project) => {
+      projectGrid.appendChild(
+        createProjectCard(project)
+      );
+    });
+
+    updateProjectToggleVisibility();
+  }
+
+  if (projectToggle) {
+    projectToggle.addEventListener("click", () => {
+      setProjectCatalogState(!projectsExpanded);
+    });
+  }
+
+  /*
+    ============================================================
+    INITIALISE PAGE
+    ============================================================
+  */
+
+  setLanguage(currentLanguage);
+  setProjectCatalogState(false);
+  renderProjects();
+  updateActiveNavigation();
 });
