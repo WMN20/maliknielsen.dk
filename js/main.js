@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const PROJECTS = [
     {
-      image: "assets/projects/MyTownTheEarlyDays.png",
+      image: "assets/Projects/MyTownTheEarlyDays.png",
       title_en: "MyTown: THE EARLY DAYS",
       title_dk: "MyTown: THE EARLY DAYS",
       description_en: "Minecraft movie",
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: true
     },
     {
-      image: "assets/projects/VoicesOfWynn.png",
+      image: "assets/Projects/VoicesOfWynn.png",
       title_en: "Voices of Wynn (Wynncraft)",
       title_dk: "Voices of Wynn (Wynncraft)",
       description_en: "Video game",
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: true
     },
     {
-      image: "assets/projects/undertale-flowey.jpg",
+      image: "assets/Projects/undertale-flowey.jpg",
       title_en: "Omega Flowey Boss Fight – Undertale",
       title_dk: "Omega Flowey Boss Fight – Undertale",
       description_en: "Personal fandub project",
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: true
     },
     {
-      image: "assets/projects/portal-2.jpg",
+      image: "assets/Projects/portal-2.jpg",
       title_en: "GLaDOS Awakens – Portal 2",
       title_dk: "GLaDOS Awakens – Portal 2",
       description_en: "Personal fandub project",
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: true
     },
     {
-      image: "assets/projects/mulan-cover.jpg",
+      image: "assets/Projects/mulan-cover.jpg",
       title_en: "I'll Make a Man Out of You – Mulan",
       title_dk: "I'll Make a Man Out of You – Mulan",
       description_en: "Vocal cover",
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: false
     },
     {
-      image: "assets/projects/friend-like-me.jpg",
+      image: "assets/Projects/friend-like-me.jpg",
       title_en: "Friend Like Me – Aladdin",
       title_dk: "Friend Like Me – Aladdin",
       description_en: "Vocal cover",
