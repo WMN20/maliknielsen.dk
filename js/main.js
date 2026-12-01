@@ -66,15 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
       featured: true
     },
     {
-      image: "assets/Projects/mulan-cover.jpg",
-      title_en: "I'll Make a Man Out of You – Mulan",
-      title_dk: "I'll Make a Man Out of You – Mulan",
-      description_en: "Vocal cover",
-      description_dk: "Sangcover",
-      url: "https://www.youtube.com/watch?v=tGROBreQfA0",
-      featured: false
-    },
-    {
       image: "assets/Projects/friend-like-me.jpg",
       title_en: "Friend Like Me – Aladdin",
       title_dk: "Friend Like Me – Aladdin",
