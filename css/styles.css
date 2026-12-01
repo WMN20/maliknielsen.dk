@@ -133,9 +133,7 @@ a {
   line-height: 1.7;
 }
 
-/* ============================================================
-   HEADER
-   ============================================================ */
+/* HEADER */
 
 .site-header {
   position: sticky;
@@ -243,9 +241,7 @@ a {
   gap: 12px;
 }
 
-/* ============================================================
-   LANGUAGE SWITCHER
-   ============================================================ */
+/* LANGUAGE SWITCHER */
 
 .lang-toggle {
   display: flex;
@@ -316,9 +312,7 @@ a {
   opacity: 0.35;
 }
 
-/* ============================================================
-   HERO
-   ============================================================ */
+/* HERO */
 
 .hero {
   padding-top: 84px;
@@ -374,9 +368,7 @@ a {
     0 22px 60px rgba(0, 0, 0, 0.65);
 }
 
-/* ============================================================
-   DEMO PLAYER
-   ============================================================ */
+/* DEMO PLAYER */
 
 .demo-block {
   max-width: 620px;
@@ -404,8 +396,9 @@ a {
 
 .demo-player {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+
   gap: 14px;
 
   min-width: 0;
@@ -442,14 +435,9 @@ a {
       rgba(255, 211, 122, 0.075),
       rgba(0, 0, 0, 0.36)
     );
-
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.24);
 }
 
 .demo-play-button {
-  flex: 0 0 auto;
-
   width: 46px;
   height: 46px;
 
@@ -603,9 +591,6 @@ a {
   border-radius: 999px;
 
   background: var(--gold);
-
-  box-shadow:
-    0 1px 5px rgba(0, 0, 0, 0.5);
 }
 
 .demo-progress::-moz-range-track {
@@ -630,9 +615,45 @@ a {
   background: var(--gold);
 }
 
-/* ============================================================
-   BUTTONS
-   ============================================================ */
+.demo-download {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+
+  text-decoration: none;
+  font-size: 1.15rem;
+
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.12s ease;
+}
+
+.demo-download:hover {
+  color: var(--gold);
+
+  background: rgba(255, 211, 122, 0.06);
+  border-color: rgba(255, 211, 122, 0.55);
+
+  transform: translateY(-1px);
+}
+
+.demo-download:active {
+  transform: scale(0.96);
+}
+
+/* BUTTONS */
 
 .hero-cta {
   display: flex;
@@ -689,9 +710,7 @@ a {
   border-color: rgba(224, 68, 68, 0.55);
 }
 
-/* ============================================================
-   ABOUT
-   ============================================================ */
+/* ABOUT */
 
 .two-col {
   display: grid;
@@ -742,9 +761,7 @@ a {
   border-bottom: 0;
 }
 
-/* ============================================================
-   MY VOICE
-   ============================================================ */
+/* MY VOICE */
 
 .project-catalog {
   position: relative;
@@ -839,6 +856,7 @@ a {
   justify-content: center;
 
   color: rgba(255, 255, 255, 0.58);
+
   font-family: "Montserrat", system-ui, sans-serif;
   font-weight: 600;
   font-size: 0.88rem;
@@ -903,6 +921,7 @@ a {
   margin: 7px 0 0;
 
   color: var(--muted);
+
   font-size: 0.84rem;
   line-height: 1.45;
 }
@@ -1025,9 +1044,7 @@ a {
   display: none !important;
 }
 
-/* ============================================================
-   EQUIPMENT
-   ============================================================ */
+/* EQUIPMENT */
 
 .grid-3 {
   display: grid;
@@ -1062,6 +1079,7 @@ a {
 
 .equip-img {
   overflow: hidden;
+
   height: 250px;
 
   display: flex;
@@ -1103,9 +1121,7 @@ a {
   font-weight: 600;
 }
 
-/* ============================================================
-   CONTACT
-   ============================================================ */
+/* CONTACT */
 
 .contact-intro {
   max-width: 680px;
@@ -1115,6 +1131,7 @@ a {
 
 .contact-grid {
   display: grid;
+
   grid-template-columns:
     minmax(0, 1fr)
     minmax(300px, 0.8fr);
@@ -1143,15 +1160,18 @@ a {
 .contact-email-large {
   display: inline-block;
 
+  max-width: 100%;
+
   color: var(--gold);
 
   font-family: "Montserrat", system-ui, sans-serif;
   font-weight: 600;
 
-  font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+  font-size:
+    clamp(1.05rem, 2.3vw, 1.45rem);
 
   text-decoration: none;
-  max-width: 100%;
+
   overflow-wrap: anywhere;
 
   transition:
@@ -1188,13 +1208,19 @@ a {
   gap: 10px;
 }
 
-.social-links a {
+.social-link {
+  min-height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
   padding: 8px 12px;
 
   background: rgba(0, 0, 0, 0.25);
 
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: 12px;
 
   text-decoration: none;
 
@@ -1204,14 +1230,29 @@ a {
     background 0.18s ease;
 }
 
-.social-links a:hover {
-  transform: translateY(-1px);
+.social-link:hover {
+  transform: translateY(-2px);
 
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   border-color: rgba(224, 68, 68, 0.55);
 }
 
-/* Working With Me */
+.social-icon {
+  width: 24px;
+  height: 24px;
+
+  display: block;
+
+  object-fit: contain;
+}
+
+.social-name {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+/* WORKING WITH ME */
 
 .contact-info-card {
   overflow: hidden;
@@ -1255,6 +1296,7 @@ a {
 
 .contact-info-item {
   display: grid;
+
   grid-template-columns:
     38px minmax(0, 1fr);
 
@@ -1306,9 +1348,7 @@ a {
   font-size: 0.9rem;
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
+/* FOOTER */
 
 .site-footer {
   padding: 22px 0 32px;
@@ -1324,9 +1364,7 @@ a {
   justify-content: center;
 }
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
+/* RESPONSIVE */
 
 @media (max-width: 980px) {
   .hero-inner {
@@ -1406,15 +1444,20 @@ a {
 
   .demo-player {
     grid-template-columns:
-      auto minmax(0, 1fr);
+      auto minmax(0, 1fr) auto;
 
-    gap: 11px;
+    gap: 9px;
     padding: 12px;
   }
 
   .demo-play-button {
     width: 42px;
     height: 42px;
+  }
+
+  .demo-download {
+    width: 36px;
+    height: 36px;
   }
 
   .demo-player-top {
@@ -1452,8 +1495,21 @@ a {
     width: 100%;
   }
 
-  .contact-email-large {
-    overflow-wrap: anywhere;
+  .social-name {
+    display: none;
+  }
+
+  .social-link {
+    width: 44px;
+    height: 44px;
+
+    min-height: 44px;
+
+    padding: 0;
+
+    justify-content: center;
+
+    border-radius: 10px;
   }
 }
 
