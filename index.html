@@ -36,81 +36,61 @@
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a
-          class="nav-link active"
-          href="#home"
-          data-i18n="nav.home"
-        >
+        <a class="nav-link active" href="#home" data-i18n="nav.home">
           Home
         </a>
 
-        <a
-          class="nav-link"
-          href="#about"
-          data-i18n="nav.about"
-        >
+        <a class="nav-link" href="#about" data-i18n="nav.about">
           About me
         </a>
 
-        <a
-          class="nav-link"
-          href="#work"
-          data-i18n="nav.work"
-        >
+        <a class="nav-link" href="#work" data-i18n="nav.work">
           My voice
         </a>
 
-        <a
-          class="nav-link"
-          href="#equipment"
-          data-i18n="nav.equipment"
-        >
+        <a class="nav-link" href="#equipment" data-i18n="nav.equipment">
           Equipment
         </a>
 
-        <a
-          class="nav-link"
-          href="#contact"
-          data-i18n="nav.contact"
-        >
+        <a class="nav-link" href="#contact" data-i18n="nav.contact">
           Contact
         </a>
       </nav>
 
       <div class="header-right">
-<div class="lang-toggle" aria-label="Language selector">
-  <button
-    type="button"
-    class="lang-btn active"
-    data-lang="en"
-    aria-label="Switch to English"
-    title="English"
-  >
-    <img
-      class="lang-flag"
-      src="assets/images/usflag.png"
-      alt=""
-      aria-hidden="true"
-    >
-  </button>
+        <div class="lang-toggle" aria-label="Language selector">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="en"
+            aria-label="Switch to English"
+            title="English"
+          >
+            <img
+              class="lang-flag"
+              src="assets/images/usflag.png"
+              alt=""
+              aria-hidden="true"
+            >
+          </button>
 
-  <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
 
-  <button
-    type="button"
-    class="lang-btn"
-    data-lang="dk"
-    aria-label="Skift til dansk"
-    title="Dansk"
-  >
-    <img
-      class="lang-flag"
-      src="assets/images/dkflag.png"
-      alt=""
-      aria-hidden="true"
-    >
-  </button>
-</div>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="dk"
+            aria-label="Skift til dansk"
+            title="Dansk"
+          >
+            <img
+              class="lang-flag"
+              src="assets/images/dkflag.png"
+              alt=""
+              aria-hidden="true"
+            >
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -137,6 +117,8 @@
             <audio id="demoPlayer" preload="metadata"></audio>
 
             <div class="demo-list" role="list">
+
+              <!-- CHARACTER / INTERACTIVE -->
               <article
                 class="demo-player"
                 role="listitem"
@@ -185,8 +167,19 @@
                     aria-label="Character and Interactive Demo progress"
                   >
                 </div>
+
+                <a
+                  class="demo-download"
+                  href="assets/audio/interactive_character_demo_en.wav"
+                  download="Malik-Nielsen-Character-Interactive-Demo.wav"
+                  aria-label="Download Character and Interactive Demo"
+                  title="Download demo"
+                >
+                  <span aria-hidden="true">↓</span>
+                </a>
               </article>
 
+              <!-- COMMERCIAL -->
               <article
                 class="demo-player"
                 role="listitem"
@@ -235,8 +228,19 @@
                     aria-label="Commercial Demo progress"
                   >
                 </div>
+
+                <a
+                  class="demo-download"
+                  href="assets/audio/commercial_demo_en.mp3"
+                  download="Malik-Nielsen-Commercial-Demo.mp3"
+                  aria-label="Download Commercial Demo"
+                  title="Download demo"
+                >
+                  <span aria-hidden="true">↓</span>
+                </a>
               </article>
 
+              <!-- NARRATION -->
               <article
                 class="demo-player"
                 role="listitem"
@@ -285,8 +289,19 @@
                     aria-label="Narration Demo progress"
                   >
                 </div>
+
+                <a
+                  class="demo-download"
+                  href="assets/audio/narration_demo_en.mp3"
+                  download="Malik-Nielsen-Narration-Demo.mp3"
+                  aria-label="Download Narration Demo"
+                  title="Download demo"
+                >
+                  <span aria-hidden="true">↓</span>
+                </a>
               </article>
 
+              <!-- DANISH CHARACTER -->
               <article
                 class="demo-player"
                 role="listitem"
@@ -335,24 +350,26 @@
                     aria-label="Danish Character Demo progress"
                   >
                 </div>
+
+                <a
+                  class="demo-download"
+                  href="assets/audio/karakter_demo_da.mp3"
+                  download="Malik-Nielsen-Danish-Character-Demo.mp3"
+                  aria-label="Download Danish Character Demo"
+                  title="Download demo"
+                >
+                  <span aria-hidden="true">↓</span>
+                </a>
               </article>
             </div>
           </div>
 
           <div class="hero-cta hero-cta-under">
-            <a
-              class="btn btn-primary"
-              href="#contact"
-              data-i18n="hero.cta"
-            >
+            <a class="btn btn-primary" href="#contact" data-i18n="hero.cta">
               Get in touch
             </a>
 
-            <a
-              class="btn btn-secondary"
-              href="#work"
-              data-i18n="hero.cta2"
-            >
+            <a class="btn btn-secondary" href="#work" data-i18n="hero.cta2">
               My voice
             </a>
           </div>
@@ -539,7 +556,6 @@
         </p>
 
         <div class="contact-grid">
-          <!-- CONTACT DETAILS -->
           <div class="contact-main">
             <div class="contact-block-label" data-i18n="contact.direct">
               Direct contact
@@ -562,35 +578,71 @@
 
               <div class="social-links">
                 <a
+                  class="social-link"
                   href="https://www.youtube.com/channel/UCdM73NznlUV59SyXmBtmNIw"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  title="YouTube"
                 >
-                  YouTube
+                  <img
+                    class="social-icon"
+                    src="assets/images/youtube.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span class="social-name">YouTube</span>
                 </a>
 
                 <a
+                  class="social-link"
                   href="https://instagram.com/maliknielsendk"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  title="Instagram"
                 >
-                  Instagram
+                  <img
+                    class="social-icon"
+                    src="assets/images/instagram.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span class="social-name">Instagram</span>
                 </a>
 
                 <a
+                  class="social-link"
                   href="https://on.soundcloud.com/3ov0kjQkx9ZzH3qVzW"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="SoundCloud"
+                  title="SoundCloud"
                 >
-                  SoundCloud
+                  <img
+                    class="social-icon"
+                    src="assets/images/soundcloud.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span class="social-name">SoundCloud</span>
                 </a>
 
                 <a
+                  class="social-link"
                   href="https://www.twitch.tv/Malik_nielsen"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Twitch"
+                  title="Twitch"
                 >
-                  Twitch
+                  <img
+                    class="social-icon"
+                    src="assets/images/twitch.png"
+                    alt=""
+                    aria-hidden="true"
+                  >
+                  <span class="social-name">Twitch</span>
                 </a>
               </div>
             </div>
